@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<!-- saved from url=(0065)file:///C:/Users/Hari%20Prabakaran%20S/Downloads/index%20(3).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmer Buyer Marketplace</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #e8f5e9;
+    text-align: center;
+    margin: 0;
+}
+header {
+    background: green;
+    color: white;
+    padding: 20px;
+}
+header h1, header h3, header p { margin: 6px 0; }
+button {
+    background: green;
+    color: white;
+    padding: 10px 14px;
+    border: none;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 15px;
+}
+button:hover { background: #0b6b0b; }
+button.red { background: #b3261e; }
+button.grey { background: #607d6b; }
+input, select {
+    padding: 10px;
+    margin: 8px;
+    font-size: 15px;
+    max-width: 90%;
+}
+section {
+    background: white;
+    margin: 20px auto;
+    padding: 20px;
+    display: none;
+    max-width: 980px;
+    border-radius: 6px;
+}
+.wrap { overflow-x: auto; }
+table {
+    margin: auto;
+    border-collapse: collapse;
+}
+td, th {
+    border: 1px solid black;
+    padding: 8px;
+}
+th { background: #c8e6c9; }
+.was { text-decoration: line-through; color: #b3261e; }
+.save { color: green; font-weight: bold; }
+.box {
+    border: 2px dashed green;
+    padding: 15px;
+    margin: 15px auto;
+    max-width: 540px;
+    text-align: left;
+}
+.thanks { text-align: center; font-size: 20px; font-weight: bold; color: green; }
+.hint { color: #555; font-size: 14px; }
+footer { padding: 15px; font-size: 14px; color: #33503a; }
+@media print {
+    header, button, footer, nav, section:not(#order), .noprint { display: none !important; }
+    body { background: white; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌾 Farmer Buyer Marketplace</h1>
+<h3>Team: QUANTUM MINDS (SKCET)</h3>
+<p>Divyasri S, Hari Prabakaran S, Ishaanath Gokul I</p>
+<p><b>Reduce middlemen, increase farmer income</b></p>
+</header>
+
+<nav>
+<button onclick="show('reg')">Registration</button>
+<button onclick="show('product')">Product Listing</button>
+<button onclick="show('market')">Marketplace</button>
+<button onclick="show('order')">Order &amp; Payment</button>
+<button onclick="show('track')">Delivery Tracking</button>
+</nav>
+
+<!-- MODULE 1 -->
+<section id="reg" style="display: none;">
+<h2>1. User Registration</h2>
+
+<input id="name" placeholder="Enter Name"><br>
+<input id="phone" placeholder="Phone Number (10 digits)" inputmode="numeric" maxlength="10"><br>
+
+<select id="role">
+<option>Farmer</option>
+<option>Buyer</option>
+</select><br>
+
+<button onclick="register()">Register</button>
+<p id="msg"></p>
+</section>
+
+<!-- MODULE 2 -->
+<section id="product" style="display: none;">
+<h2>2. Farmer Product Listing</h2>
+
+<input id="farmerName" placeholder="Farmer Name"><br>
+<select id="crop" onchange="pickCrop()"><option value="">Select a crop</option><optgroup label="Vegetables"><option>Tomato</option><option>Potato</option><option>Onion</option><option>Carrot</option><option>Brinjal</option><option>Cabbage</option><option>Cauliflower</option><option>Broccoli</option><option>Ladies finger</option><option>Green chilli</option><option>Capsicum</option><option>Cucumber</option><option>Pumpkin</option><option>Bottle gourd</option><option>Ridge gourd</option><option>Bitter gourd</option><option>Snake gourd</option><option>Beans</option><option>Peas</option><option>Beetroot</option><option>Radish</option><option>Spinach</option><option>Coriander leaves</option><option>Curry leaves</option><option>Garlic</option><option>Ginger</option><option>Sweet potato</option><option>Drumstick</option><option>Corn</option><option>Mushroom</option><option>Raw banana</option><option>Tapioca</option></optgroup><optgroup label="Fruits"><option>Banana</option><option>Apple</option><option>Mango</option><option>Orange</option><option>Sweet lime</option><option>Lemon</option><option>Grapes</option><option>Watermelon</option><option>Muskmelon</option><option>Pineapple</option><option>Papaya</option><option>Guava</option><option>Pomegranate</option><option>Sapota</option><option>Jackfruit</option><option>Custard apple</option><option>Dragon fruit</option><option>Pear</option><option>Peach</option><option>Plum</option><option>Strawberry</option><option>Cherry</option><option>Kiwi</option><option>Coconut</option><option>Lychee</option><option>Fig</option><option>Dates</option></optgroup><optgroup label="Grains"><option>Rice</option></optgroup><option value="__other">Other (type the name)</option></select><br>
+<input id="cropOther" placeholder="Type the crop name" style="display:none"><br>
+<input id="qty" type="number" placeholder="Quantity in Kg"><br>
+<input id="price" type="number" placeholder="Farmer Price per Kg"><br>
+<input id="mid" type="number" placeholder="Middlemen Price per Kg"><br>
+
+<button onclick="addProduct()">Add Product</button>
+<button class="grey" onclick="addAllCrops()">Add all fruits and vegetables</button>
+<p class="hint">The middlemen price is what buyers pay in the normal market. Buyers see how much they save.</p>
+
+<p id="count" class="hint">80 products listed</p>
+<div class="wrap" style="max-height:480px;overflow:auto">
+<table>
+<tbody><tr>
+<th>Crop</th>
+<th>Farmer</th>
+<th>Quantity</th>
+<th>Farmer Price</th>
+<th>Middlemen Price</th>
+<th></th>
+</tr>
+</tbody><tbody id="products"><tr><td>Tomato</td><td>Ravi Kumar</td><td>60 kg</td><td>Rs.21</td><td class="was">Rs.30</td><td><button class="red" onclick="removeProduct('p0')">Remove</button></td></tr><tr><td>Tomato</td><td>Meena Devi</td><td>40 kg</td><td>Rs.20</td><td class="was">Rs.30</td><td><button class="red" onclick="removeProduct('q0')">Remove</button></td></tr><tr><td>Potato</td><td>Meena Devi</td><td>97 kg</td><td>Rs.21</td><td class="was">Rs.28</td><td><button class="red" onclick="removeProduct('p1')">Remove</button></td></tr><tr><td>Onion</td><td>Ravi Kumar</td><td>134 kg</td><td>Rs.27</td><td class="was">Rs.35</td><td><button class="red" onclick="removeProduct('p2')">Remove</button></td></tr><tr><td>Carrot</td><td>Meena Devi</td><td>171 kg</td><td>Rs.33</td><td class="was">Rs.40</td><td><button class="red" onclick="removeProduct('p3')">Remove</button></td></tr><tr><td>Carrot</td><td>Ravi Kumar</td><td>199 kg</td><td>Rs.32</td><td class="was">Rs.40</td><td><button class="red" onclick="removeProduct('q3')">Remove</button></td></tr><tr><td>Brinjal</td><td>Ravi Kumar</td><td>208 kg</td><td>Rs.28</td><td class="was">Rs.32</td><td><button class="red" onclick="removeProduct('p4')">Remove</button></td></tr><tr><td>Cabbage</td><td>Meena Devi</td><td>245 kg</td><td>Rs.18</td><td class="was">Rs.25</td><td><button class="red" onclick="removeProduct('p5')">Remove</button></td></tr><tr><td>Cauliflower</td><td>Ravi Kumar</td><td>282 kg</td><td>Rs.26</td><td class="was">Rs.35</td><td><button class="red" onclick="removeProduct('p6')">Remove</button></td></tr><tr><td>Cauliflower</td><td>Meena Devi</td><td>198 kg</td><td>Rs.25</td><td class="was">Rs.35</td><td><button class="red" onclick="removeProduct('q6')">Remove</button></td></tr><tr><td>Broccoli</td><td>Meena Devi</td><td>79 kg</td><td>Rs.62</td><td class="was">Rs.80</td><td><button class="red" onclick="removeProduct('p7')">Remove</button></td></tr><tr><td>Ladies finger</td><td>Ravi Kumar</td><td>116 kg</td><td>Rs.37</td><td class="was">Rs.45</td><td><button class="red" onclick="removeProduct('p8')">Remove</button></td></tr><tr><td>Green chilli</td><td>Meena Devi</td><td>153 kg</td><td>Rs.52</td><td class="was">Rs.60</td><td><button class="red" onclick="removeProduct('p9')">Remove</button></td></tr><tr><td>Green chilli</td><td>Ravi Kumar</td><td>197 kg</td><td>Rs.51</td><td class="was">Rs.60</td><td><button class="red" onclick="removeProduct('q9')">Remove</button></td></tr><tr><td>Capsicum</td><td>Ravi Kumar</td><td>190 kg</td><td>Rs.49</td><td class="was">Rs.70</td><td><button class="red" onclick="removeProduct('p10')">Remove</button></td></tr><tr><td>Cucumber</td><td>Meena Devi</td><td>227 kg</td><td>Rs.19</td><td class="was">Rs.25</td><td><button class="red" onclick="removeProduct('p11')">Remove</button></td></tr><tr><td>Pumpkin</td><td>Ravi Kumar</td><td>264 kg</td><td>Rs.16</td><td class="was">Rs.20</td><td><button class="red" onclick="removeProduct('p12')">Remove</button></td></tr><tr><td>Pumpkin</td><td>Meena Devi</td><td>196 kg</td><td>Rs.15</td><td class="was">Rs.20</td><td><button class="red" onclick="removeProduct('q12')">Remove</button></td></tr><tr><td>Bottle gourd</td><td>Meena Devi</td><td>61 kg</td><td>Rs.18</td><td class="was">Rs.22</td><td><button class="red" onclick="removeProduct('p13')">Remove</button></td></tr><tr><td>Ridge gourd</td><td>Ravi Kumar</td><td>98 kg</td><td>Rs.34</td><td class="was">Rs.40</td><td><button class="red" onclick="removeProduct('p14')">Remove</button></td></tr><tr><td>Bitter gourd</td><td>Meena Devi</td><td>135 kg</td><td>Rs.31</td><td class="was">Rs.45</td><td><button class="red" onclick="removeProduct('p15')">Remove</button></td></tr><tr><td>Bitter gourd</td><td>Ravi Kumar</td><td>195 kg</td><td>Rs.30</td><td class="was">Rs.45</td><td><button class="red" onclick="removeProduct('q15')">Remove</button></td></tr><tr><td>Snake gourd</td><td>Ravi Kumar</td><td>172 kg</td><td>Rs.26</td><td class="was">Rs.35</td><td><button class="red" onclick="removeProduct('p16')">Remove</button></td></tr><tr><td>Beans</td><td>Meena Devi</td><td>209 kg</td><td>Rs.43</td><td class="was">Rs.55</td><td><button class="red" onclick="removeProduct('p17')">Remove</button></td></tr><tr><td>Peas</td><td>Ravi Kumar</td><td>246 kg</td><td>Rs.57</td><td class="was">Rs.70</td><td><button class="red" onclick="removeProduct('p18')">Remove</button></td></tr><tr><td>Peas</td><td>Meena Devi</td><td>194 kg</td><td>Rs.56</td><td class="was">Rs.70</td><td><button class="red" onclick="removeProduct('q18')">Remove</button></td></tr><tr><td>Beetroot</td><td>Meena Devi</td><td>283 kg</td><td>Rs.30</td><td class="was">Rs.35</td><td><button class="red" onclick="removeProduct('p19')">Remove</button></td></tr><tr><td>Radish</td><td>Ravi Kumar</td><td>80 kg</td><td>Rs.21</td><td class="was">Rs.30</td><td><button class="red" onclick="removeProduct('p20')">Remove</button></td></tr><tr><td>Spinach</td><td>Meena Devi</td><td>117 kg</td><td>Rs.22</td><td class="was">Rs.30</td><td><button class="red" onclick="removeProduct('p21')">Remove</button></td></tr><tr><td>Spinach</td><td>Ravi Kumar</td><td>193 kg</td><td>Rs.21</td><td class="was">Rs.30</td><td><button class="red" onclick="removeProduct('q21')">Remove</button></td></tr><tr><td>Coriander leaves</td><td>Ravi Kumar</td><td>154 kg</td><td>Rs.31</td><td class="was">Rs.40</td><td><button class="red" onclick="removeProduct('p22')">Remove</button></td></tr><tr><td>Curry leaves</td><td>Meena Devi</td><td>191 kg</td><td>Rs.49</td><td class="was">Rs.60</td><td><button class="red" onclick="removeProduct('p23')">Remove</button></td></tr><tr><td>Garlic</td><td>Ravi Kumar</td><td>228 kg</td><td>Rs.103</td><td class="was">Rs.120</td><td><button class="red" onclick="removeProduct('p24')">Remove</button></td></tr><tr><td>Garlic</td><td>Meena Devi</td><td>192 kg</td><td>Rs.102</td><td class="was">Rs.120</td><td><button class="red" onclick="removeProduct('q24')">Remove</button></td></tr><tr><td>Ginger</td><td>Meena Devi</td><td>265 kg</td><td>Rs.63</td><td class="was">Rs.90</td><td><button class="red" onclick="removeProduct('p25')">Remove</button></td></tr><tr><td>Sweet potato</td><td>Ravi Kumar</td><td>62 kg</td><td>Rs.30</td><td class="was">Rs.40</td><td><button class="red" onclick="removeProduct('p26')">Remove</button></td></tr><tr><td>Drumstick</td><td>Meena Devi</td><td>99 kg</td><td>Rs.47</td><td class="was">Rs.60</td><td><button class="red" onclick="removeProduct('p27')">Remove</button></td></tr><tr><td>Drumstick</td><td>Ravi Kumar</td><td>191 kg</td><td>Rs.46</td><td class="was">Rs.60</td><td><button class="red" onclick="removeProduct('q27')">Remove</button></td></tr><tr><td>Corn</td><td>Ravi Kumar</td><td>136 kg</td><td>Rs.21</td><td class="was">Rs.25</td><td><button class="red" onclick="removeProduct('p28')">Remove</button></td></tr><tr><td>Mushroom</td><td>Meena Devi</td><td>173 kg</td><td>Rs.129</td><td class="was">Rs.150</td><td><button class="red" onclick="removeProduct('p29')">Remove</button></td></tr><tr><td>Raw banana</td><td>Ravi Kumar</td><td>210 kg</td><td>Rs.21</td><td class="was">Rs.30</td><td><button class="red" onclick="removeProduct('p30')">Remove</button></td></tr><tr><td>Raw banana</td><td>Meena Devi</td><td>190 kg</td><td>Rs.20</td><td class="was">Rs.30</td><td><button class="red" onclick="removeProduct('q30')">Remove</button></td></tr><tr><td>Tapioca</td><td>Meena Devi</td><td>247 kg</td><td>Rs.21</td><td class="was">Rs.28</td><td><button class="red" onclick="removeProduct('p31')">Remove</button></td></tr><tr><td>Banana</td><td>Ravi Kumar</td><td>284 kg</td><td>Rs.35</td><td class="was">Rs.45</td><td><button class="red" onclick="removeProduct('p32')">Remove</button></td></tr><tr><td>Apple</td><td>Meena Devi</td><td>81 kg</td><td>Rs.123</td><td class="was">Rs.150</td><td><button class="red" onclick="removeProduct('p33')">Remove</button></td></tr><tr><td>Apple</td><td>Ravi Kumar</td><td>189 kg</td><td>Rs.122</td><td class="was">Rs.150</td><td><button class="red" onclick="removeProduct('q33')">Remove</button></td></tr><tr><td>Mango</td><td>Ravi Kumar</td><td>118 kg</td><td>Rs.77</td><td class="was">Rs.90</td><td><button class="red" onclick="removeProduct('p34')">Remove</button></td></tr><tr><td>Orange</td><td>Meena Devi</td><td>155 kg</td><td>Rs.49</td><td class="was">Rs.70</td><td><button class="red" onclick="removeProduct('p35')">Remove</button></td></tr><tr><td>Sweet lime</td><td>Ravi Kumar</td><td>192 kg</td><td>Rs.44</td><td class="was">Rs.60</td><td><button class="red" onclick="removeProduct('p36')">Remove</button></td></tr><tr><td>Sweet lime</td><td>Meena Devi</td><td>188 kg</td><td>Rs.43</td><td class="was">Rs.60</td><td><button class="red" onclick="removeProduct('q36')">Remove</button></td></tr><tr><td>Lemon</td><td>Meena Devi</td><td>229 kg</td><td>Rs.62</td><td class="was">Rs.80</td><td><button class="red" onclick="removeProduct('p37')">Remove</button></td></tr><tr><td>Grapes</td><td>Ravi Kumar</td><td>266 kg</td><td>Rs.66</td><td class="was">Rs.80</td><td><button class="red" onclick="removeProduct('p38')">Remove</button></td></tr><tr><td>Watermelon</td><td>Meena Devi</td><td>63 kg</td><td>Rs.17</td><td class="was">Rs.20</td><td><button class="red" onclick="removeProduct('p39')">Remove</button></td></tr><tr><td>Watermelon</td><td>Ravi Kumar</td><td>187 kg</td><td>Rs.16</td><td class="was">Rs.20</td><td><button class="red" onclick="removeProduct('q39')">Remove</button></td></tr><tr><td>Muskmelon</td><td>Ravi Kumar</td><td>100 kg</td><td>Rs.28</td><td class="was">Rs.40</td><td><button class="red" onclick="removeProduct('p40')">Remove</button></td></tr><tr><td>Pineapple</td><td>Meena Devi</td><td>137 kg</td><td>Rs.37</td><td class="was">Rs.50</td><td><button class="red" onclick="removeProduct('p41')">Remove</button></td></tr><tr><td>Papaya</td><td>Ravi Kumar</td><td>174 kg</td><td>Rs.27</td><td class="was">Rs.35</td><td><button class="red" onclick="removeProduct('p42')">Remove</button></td></tr><tr><td>Papaya</td><td>Meena Devi</td><td>186 kg</td><td>Rs.26</td><td class="was">Rs.35</td><td><button class="red" onclick="removeProduct('q42')">Remove</button></td></tr><tr><td>Guava</td><td>Meena Devi</td><td>211 kg</td><td>Rs.49</td><td class="was">Rs.60</td><td><button class="red" onclick="removeProduct('p43')">Remove</button></td></tr><tr><td>Pomegranate</td><td>Ravi Kumar</td><td>248 kg</td><td>Rs.112</td><td class="was">Rs.130</td><td><button class="red" onclick="removeProduct('p44')">Remove</button></td></tr><tr><td>Sapota</td><td>Meena Devi</td><td>285 kg</td><td>Rs.42</td><td class="was">Rs.60</td><td><button class="red" onclick="removeProduct('p45')">Remove</button></td></tr><tr><td>Sapota</td><td>Ravi Kumar</td><td>185 kg</td><td>Rs.41</td><td class="was">Rs.60</td><td><button class="red" onclick="removeProduct('q45')">Remove</button></td></tr><tr><td>Jackfruit</td><td>Ravi Kumar</td><td>82 kg</td><td>Rs.30</td><td class="was">Rs.40</td><td><button class="red" onclick="removeProduct('p46')">Remove</button></td></tr><tr><td>Custard apple</td><td>Meena Devi</td><td>119 kg</td><td>Rs.78</td><td class="was">Rs.100</td><td><button class="red" onclick="removeProduct('p47')">Remove</button></td></tr><tr><td>Dragon fruit</td><td>Ravi Kumar</td><td>156 kg</td><td>Rs.98</td><td class="was">Rs.120</td><td><button class="red" onclick="removeProduct('p48')">Remove</button></td></tr><tr><td>Dragon fruit</td><td>Meena Devi</td><td>184 kg</td><td>Rs.97</td><td class="was">Rs.120</td><td><button class="red" onclick="removeProduct('q48')">Remove</button></td></tr><tr><td>Pear</td><td>Meena Devi</td><td>193 kg</td><td>Rs.112</td><td class="was">Rs.130</td><td><button class="red" onclick="removeProduct('p49')">Remove</button></td></tr><tr><td>Peach</td><td>Ravi Kumar</td><td>230 kg</td><td>Rs.84</td><td class="was">Rs.120</td><td><button class="red" onclick="removeProduct('p50')">Remove</button></td></tr><tr><td>Plum</td><td>Meena Devi</td><td>267 kg</td><td>Rs.111</td><td class="was">Rs.150</td><td><button class="red" onclick="removeProduct('p51')">Remove</button></td></tr><tr><td>Plum</td><td>Ravi Kumar</td><td>183 kg</td><td>Rs.110</td><td class="was">Rs.150</td><td><button class="red" onclick="removeProduct('q51')">Remove</button></td></tr><tr><td>Strawberry</td><td>Ravi Kumar</td><td>64 kg</td><td>Rs.156</td><td class="was">Rs.200</td><td><button class="red" onclick="removeProduct('p52')">Remove</button></td></tr><tr><td>Cherry</td><td>Meena Devi</td><td>101 kg</td><td>Rs.328</td><td class="was">Rs.400</td><td><button class="red" onclick="removeProduct('p53')">Remove</button></td></tr><tr><td>Kiwi</td><td>Ravi Kumar</td><td>138 kg</td><td>Rs.215</td><td class="was">Rs.250</td><td><button class="red" onclick="removeProduct('p54')">Remove</button></td></tr><tr><td>Kiwi</td><td>Meena Devi</td><td>182 kg</td><td>Rs.214</td><td class="was">Rs.250</td><td><button class="red" onclick="removeProduct('q54')">Remove</button></td></tr><tr><td>Coconut</td><td>Meena Devi</td><td>175 kg</td><td>Rs.25</td><td class="was">Rs.35</td><td><button class="red" onclick="removeProduct('p55')">Remove</button></td></tr><tr><td>Lychee</td><td>Ravi Kumar</td><td>212 kg</td><td>Rs.148</td><td class="was">Rs.200</td><td><button class="red" onclick="removeProduct('p56')">Remove</button></td></tr><tr><td>Fig</td><td>Meena Devi</td><td>249 kg</td><td>Rs.195</td><td class="was">Rs.250</td><td><button class="red" onclick="removeProduct('p57')">Remove</button></td></tr><tr><td>Fig</td><td>Ravi Kumar</td><td>181 kg</td><td>Rs.194</td><td class="was">Rs.250</td><td><button class="red" onclick="removeProduct('q57')">Remove</button></td></tr><tr><td>Dates</td><td>Ravi Kumar</td><td>286 kg</td><td>Rs.246</td><td class="was">Rs.300</td><td><button class="red" onclick="removeProduct('p58')">Remove</button></td></tr><tr><td>Rice</td><td>Meena Devi</td><td>83 kg</td><td>Rs.43</td><td class="was">Rs.50</td><td><button class="red" onclick="removeProduct('p59')">Remove</button></td></tr></tbody>
+</table>
+</div>
+</section>
+
+<!-- MODULE 3 -->
+<section id="market" style="display: none;">
+<h2>3. Buyer Marketplace</h2>
+
+<input id="search" placeholder="Search crop or farmer" oninput="renderMarket()">
+<select id="category" onchange="renderMarket()">
+<option value="">All</option>
+<option>Vegetables</option>
+<option>Fruits</option>
+<option>Grains</option>
+</select>
+
+<p>Available Products</p>
+
+<div class="wrap">
+<table>
+<tbody><tr>
+<th>Crop</th>
+<th>Farmer</th>
+<th>Quantity</th>
+<th>Farmer Price</th>
+<th>Middlemen Price</th>
+<th>You Save</th>
+<th></th>
+</tr>
+</tbody><tbody id="marketProducts"><tr><td>Pumpkin</td><td>Meena Devi</td><td>196 kg</td><td><b>Rs.15</b></td><td class="was">Rs.20</td><td class="save">25%</td><td><button onclick="chooseProduct('q12')">Order</button></td></tr><tr><td>Pumpkin</td><td>Ravi Kumar</td><td>264 kg</td><td><b>Rs.16</b></td><td class="was">Rs.20</td><td class="save">20%</td><td><button onclick="chooseProduct('p12')">Order</button></td></tr><tr><td>Watermelon</td><td>Ravi Kumar</td><td>187 kg</td><td><b>Rs.16</b></td><td class="was">Rs.20</td><td class="save">20%</td><td><button onclick="chooseProduct('q39')">Order</button></td></tr><tr><td>Watermelon</td><td>Meena Devi</td><td>63 kg</td><td><b>Rs.17</b></td><td class="was">Rs.20</td><td class="save">15%</td><td><button onclick="chooseProduct('p39')">Order</button></td></tr><tr><td>Cabbage</td><td>Meena Devi</td><td>245 kg</td><td><b>Rs.18</b></td><td class="was">Rs.25</td><td class="save">28%</td><td><button onclick="chooseProduct('p5')">Order</button></td></tr><tr><td>Bottle gourd</td><td>Meena Devi</td><td>61 kg</td><td><b>Rs.18</b></td><td class="was">Rs.22</td><td class="save">18%</td><td><button onclick="chooseProduct('p13')">Order</button></td></tr><tr><td>Cucumber</td><td>Meena Devi</td><td>227 kg</td><td><b>Rs.19</b></td><td class="was">Rs.25</td><td class="save">24%</td><td><button onclick="chooseProduct('p11')">Order</button></td></tr><tr><td>Tomato</td><td>Meena Devi</td><td>40 kg</td><td><b>Rs.20</b></td><td class="was">Rs.30</td><td class="save">33%</td><td><button onclick="chooseProduct('q0')">Order</button></td></tr><tr><td>Raw banana</td><td>Meena Devi</td><td>190 kg</td><td><b>Rs.20</b></td><td class="was">Rs.30</td><td class="save">33%</td><td><button onclick="chooseProduct('q30')">Order</button></td></tr><tr><td>Tomato</td><td>Ravi Kumar</td><td>60 kg</td><td><b>Rs.21</b></td><td class="was">Rs.30</td><td class="save">30%</td><td><button onclick="chooseProduct('p0')">Order</button></td></tr><tr><td>Potato</td><td>Meena Devi</td><td>97 kg</td><td><b>Rs.21</b></td><td class="was">Rs.28</td><td class="save">25%</td><td><button onclick="chooseProduct('p1')">Order</button></td></tr><tr><td>Radish</td><td>Ravi Kumar</td><td>80 kg</td><td><b>Rs.21</b></td><td class="was">Rs.30</td><td class="save">30%</td><td><button onclick="chooseProduct('p20')">Order</button></td></tr><tr><td>Spinach</td><td>Ravi Kumar</td><td>193 kg</td><td><b>Rs.21</b></td><td class="was">Rs.30</td><td class="save">30%</td><td><button onclick="chooseProduct('q21')">Order</button></td></tr><tr><td>Corn</td><td>Ravi Kumar</td><td>136 kg</td><td><b>Rs.21</b></td><td class="was">Rs.25</td><td class="save">16%</td><td><button onclick="chooseProduct('p28')">Order</button></td></tr><tr><td>Raw banana</td><td>Ravi Kumar</td><td>210 kg</td><td><b>Rs.21</b></td><td class="was">Rs.30</td><td class="save">30%</td><td><button onclick="chooseProduct('p30')">Order</button></td></tr><tr><td>Tapioca</td><td>Meena Devi</td><td>247 kg</td><td><b>Rs.21</b></td><td class="was">Rs.28</td><td class="save">25%</td><td><button onclick="chooseProduct('p31')">Order</button></td></tr><tr><td>Spinach</td><td>Meena Devi</td><td>117 kg</td><td><b>Rs.22</b></td><td class="was">Rs.30</td><td class="save">27%</td><td><button onclick="chooseProduct('p21')">Order</button></td></tr><tr><td>Cauliflower</td><td>Meena Devi</td><td>198 kg</td><td><b>Rs.25</b></td><td class="was">Rs.35</td><td class="save">29%</td><td><button onclick="chooseProduct('q6')">Order</button></td></tr><tr><td>Coconut</td><td>Meena Devi</td><td>175 kg</td><td><b>Rs.25</b></td><td class="was">Rs.35</td><td class="save">29%</td><td><button onclick="chooseProduct('p55')">Order</button></td></tr><tr><td>Cauliflower</td><td>Ravi Kumar</td><td>282 kg</td><td><b>Rs.26</b></td><td class="was">Rs.35</td><td class="save">26%</td><td><button onclick="chooseProduct('p6')">Order</button></td></tr><tr><td>Snake gourd</td><td>Ravi Kumar</td><td>172 kg</td><td><b>Rs.26</b></td><td class="was">Rs.35</td><td class="save">26%</td><td><button onclick="chooseProduct('p16')">Order</button></td></tr><tr><td>Papaya</td><td>Meena Devi</td><td>186 kg</td><td><b>Rs.26</b></td><td class="was">Rs.35</td><td class="save">26%</td><td><button onclick="chooseProduct('q42')">Order</button></td></tr><tr><td>Onion</td><td>Ravi Kumar</td><td>134 kg</td><td><b>Rs.27</b></td><td class="was">Rs.35</td><td class="save">23%</td><td><button onclick="chooseProduct('p2')">Order</button></td></tr><tr><td>Papaya</td><td>Ravi Kumar</td><td>174 kg</td><td><b>Rs.27</b></td><td class="was">Rs.35</td><td class="save">23%</td><td><button onclick="chooseProduct('p42')">Order</button></td></tr><tr><td>Brinjal</td><td>Ravi Kumar</td><td>208 kg</td><td><b>Rs.28</b></td><td class="was">Rs.32</td><td class="save">13%</td><td><button onclick="chooseProduct('p4')">Order</button></td></tr><tr><td>Muskmelon</td><td>Ravi Kumar</td><td>100 kg</td><td><b>Rs.28</b></td><td class="was">Rs.40</td><td class="save">30%</td><td><button onclick="chooseProduct('p40')">Order</button></td></tr><tr><td>Bitter gourd</td><td>Ravi Kumar</td><td>195 kg</td><td><b>Rs.30</b></td><td class="was">Rs.45</td><td class="save">33%</td><td><button onclick="chooseProduct('q15')">Order</button></td></tr><tr><td>Beetroot</td><td>Meena Devi</td><td>283 kg</td><td><b>Rs.30</b></td><td class="was">Rs.35</td><td class="save">14%</td><td><button onclick="chooseProduct('p19')">Order</button></td></tr><tr><td>Sweet potato</td><td>Ravi Kumar</td><td>62 kg</td><td><b>Rs.30</b></td><td class="was">Rs.40</td><td class="save">25%</td><td><button onclick="chooseProduct('p26')">Order</button></td></tr><tr><td>Jackfruit</td><td>Ravi Kumar</td><td>82 kg</td><td><b>Rs.30</b></td><td class="was">Rs.40</td><td class="save">25%</td><td><button onclick="chooseProduct('p46')">Order</button></td></tr><tr><td>Bitter gourd</td><td>Meena Devi</td><td>135 kg</td><td><b>Rs.31</b></td><td class="was">Rs.45</td><td class="save">31%</td><td><button onclick="chooseProduct('p15')">Order</button></td></tr><tr><td>Coriander leaves</td><td>Ravi Kumar</td><td>154 kg</td><td><b>Rs.31</b></td><td class="was">Rs.40</td><td class="save">23%</td><td><button onclick="chooseProduct('p22')">Order</button></td></tr><tr><td>Carrot</td><td>Ravi Kumar</td><td>199 kg</td><td><b>Rs.32</b></td><td class="was">Rs.40</td><td class="save">20%</td><td><button onclick="chooseProduct('q3')">Order</button></td></tr><tr><td>Carrot</td><td>Meena Devi</td><td>171 kg</td><td><b>Rs.33</b></td><td class="was">Rs.40</td><td class="save">18%</td><td><button onclick="chooseProduct('p3')">Order</button></td></tr><tr><td>Ridge gourd</td><td>Ravi Kumar</td><td>98 kg</td><td><b>Rs.34</b></td><td class="was">Rs.40</td><td class="save">15%</td><td><button onclick="chooseProduct('p14')">Order</button></td></tr><tr><td>Banana</td><td>Ravi Kumar</td><td>284 kg</td><td><b>Rs.35</b></td><td class="was">Rs.45</td><td class="save">22%</td><td><button onclick="chooseProduct('p32')">Order</button></td></tr><tr><td>Ladies finger</td><td>Ravi Kumar</td><td>116 kg</td><td><b>Rs.37</b></td><td class="was">Rs.45</td><td class="save">18%</td><td><button onclick="chooseProduct('p8')">Order</button></td></tr><tr><td>Pineapple</td><td>Meena Devi</td><td>137 kg</td><td><b>Rs.37</b></td><td class="was">Rs.50</td><td class="save">26%</td><td><button onclick="chooseProduct('p41')">Order</button></td></tr><tr><td>Sapota</td><td>Ravi Kumar</td><td>185 kg</td><td><b>Rs.41</b></td><td class="was">Rs.60</td><td class="save">32%</td><td><button onclick="chooseProduct('q45')">Order</button></td></tr><tr><td>Sapota</td><td>Meena Devi</td><td>285 kg</td><td><b>Rs.42</b></td><td class="was">Rs.60</td><td class="save">30%</td><td><button onclick="chooseProduct('p45')">Order</button></td></tr><tr><td>Beans</td><td>Meena Devi</td><td>209 kg</td><td><b>Rs.43</b></td><td class="was">Rs.55</td><td class="save">22%</td><td><button onclick="chooseProduct('p17')">Order</button></td></tr><tr><td>Sweet lime</td><td>Meena Devi</td><td>188 kg</td><td><b>Rs.43</b></td><td class="was">Rs.60</td><td class="save">28%</td><td><button onclick="chooseProduct('q36')">Order</button></td></tr><tr><td>Rice</td><td>Meena Devi</td><td>83 kg</td><td><b>Rs.43</b></td><td class="was">Rs.50</td><td class="save">14%</td><td><button onclick="chooseProduct('p59')">Order</button></td></tr><tr><td>Sweet lime</td><td>Ravi Kumar</td><td>192 kg</td><td><b>Rs.44</b></td><td class="was">Rs.60</td><td class="save">27%</td><td><button onclick="chooseProduct('p36')">Order</button></td></tr><tr><td>Drumstick</td><td>Ravi Kumar</td><td>191 kg</td><td><b>Rs.46</b></td><td class="was">Rs.60</td><td class="save">23%</td><td><button onclick="chooseProduct('q27')">Order</button></td></tr><tr><td>Drumstick</td><td>Meena Devi</td><td>99 kg</td><td><b>Rs.47</b></td><td class="was">Rs.60</td><td class="save">22%</td><td><button onclick="chooseProduct('p27')">Order</button></td></tr><tr><td>Capsicum</td><td>Ravi Kumar</td><td>190 kg</td><td><b>Rs.49</b></td><td class="was">Rs.70</td><td class="save">30%</td><td><button onclick="chooseProduct('p10')">Order</button></td></tr><tr><td>Curry leaves</td><td>Meena Devi</td><td>191 kg</td><td><b>Rs.49</b></td><td class="was">Rs.60</td><td class="save">18%</td><td><button onclick="chooseProduct('p23')">Order</button></td></tr><tr><td>Orange</td><td>Meena Devi</td><td>155 kg</td><td><b>Rs.49</b></td><td class="was">Rs.70</td><td class="save">30%</td><td><button onclick="chooseProduct('p35')">Order</button></td></tr><tr><td>Guava</td><td>Meena Devi</td><td>211 kg</td><td><b>Rs.49</b></td><td class="was">Rs.60</td><td class="save">18%</td><td><button onclick="chooseProduct('p43')">Order</button></td></tr><tr><td>Green chilli</td><td>Ravi Kumar</td><td>197 kg</td><td><b>Rs.51</b></td><td class="was">Rs.60</td><td class="save">15%</td><td><button onclick="chooseProduct('q9')">Order</button></td></tr><tr><td>Green chilli</td><td>Meena Devi</td><td>153 kg</td><td><b>Rs.52</b></td><td class="was">Rs.60</td><td class="save">13%</td><td><button onclick="chooseProduct('p9')">Order</button></td></tr><tr><td>Peas</td><td>Meena Devi</td><td>194 kg</td><td><b>Rs.56</b></td><td class="was">Rs.70</td><td class="save">20%</td><td><button onclick="chooseProduct('q18')">Order</button></td></tr><tr><td>Peas</td><td>Ravi Kumar</td><td>246 kg</td><td><b>Rs.57</b></td><td class="was">Rs.70</td><td class="save">19%</td><td><button onclick="chooseProduct('p18')">Order</button></td></tr><tr><td>Broccoli</td><td>Meena Devi</td><td>79 kg</td><td><b>Rs.62</b></td><td class="was">Rs.80</td><td class="save">23%</td><td><button onclick="chooseProduct('p7')">Order</button></td></tr><tr><td>Lemon</td><td>Meena Devi</td><td>229 kg</td><td><b>Rs.62</b></td><td class="was">Rs.80</td><td class="save">23%</td><td><button onclick="chooseProduct('p37')">Order</button></td></tr><tr><td>Ginger</td><td>Meena Devi</td><td>265 kg</td><td><b>Rs.63</b></td><td class="was">Rs.90</td><td class="save">30%</td><td><button onclick="chooseProduct('p25')">Order</button></td></tr><tr><td>Grapes</td><td>Ravi Kumar</td><td>266 kg</td><td><b>Rs.66</b></td><td class="was">Rs.80</td><td class="save">18%</td><td><button onclick="chooseProduct('p38')">Order</button></td></tr><tr><td>Mango</td><td>Ravi Kumar</td><td>118 kg</td><td><b>Rs.77</b></td><td class="was">Rs.90</td><td class="save">14%</td><td><button onclick="chooseProduct('p34')">Order</button></td></tr><tr><td>Custard apple</td><td>Meena Devi</td><td>119 kg</td><td><b>Rs.78</b></td><td class="was">Rs.100</td><td class="save">22%</td><td><button onclick="chooseProduct('p47')">Order</button></td></tr><tr><td>Peach</td><td>Ravi Kumar</td><td>230 kg</td><td><b>Rs.84</b></td><td class="was">Rs.120</td><td class="save">30%</td><td><button onclick="chooseProduct('p50')">Order</button></td></tr><tr><td>Dragon fruit</td><td>Meena Devi</td><td>184 kg</td><td><b>Rs.97</b></td><td class="was">Rs.120</td><td class="save">19%</td><td><button onclick="chooseProduct('q48')">Order</button></td></tr><tr><td>Dragon fruit</td><td>Ravi Kumar</td><td>156 kg</td><td><b>Rs.98</b></td><td class="was">Rs.120</td><td class="save">18%</td><td><button onclick="chooseProduct('p48')">Order</button></td></tr><tr><td>Garlic</td><td>Meena Devi</td><td>192 kg</td><td><b>Rs.102</b></td><td class="was">Rs.120</td><td class="save">15%</td><td><button onclick="chooseProduct('q24')">Order</button></td></tr><tr><td>Garlic</td><td>Ravi Kumar</td><td>228 kg</td><td><b>Rs.103</b></td><td class="was">Rs.120</td><td class="save">14%</td><td><button onclick="chooseProduct('p24')">Order</button></td></tr><tr><td>Plum</td><td>Ravi Kumar</td><td>183 kg</td><td><b>Rs.110</b></td><td class="was">Rs.150</td><td class="save">27%</td><td><button onclick="chooseProduct('q51')">Order</button></td></tr><tr><td>Plum</td><td>Meena Devi</td><td>267 kg</td><td><b>Rs.111</b></td><td class="was">Rs.150</td><td class="save">26%</td><td><button onclick="chooseProduct('p51')">Order</button></td></tr><tr><td>Pomegranate</td><td>Ravi Kumar</td><td>248 kg</td><td><b>Rs.112</b></td><td class="was">Rs.130</td><td class="save">14%</td><td><button onclick="chooseProduct('p44')">Order</button></td></tr><tr><td>Pear</td><td>Meena Devi</td><td>193 kg</td><td><b>Rs.112</b></td><td class="was">Rs.130</td><td class="save">14%</td><td><button onclick="chooseProduct('p49')">Order</button></td></tr><tr><td>Apple</td><td>Ravi Kumar</td><td>189 kg</td><td><b>Rs.122</b></td><td class="was">Rs.150</td><td class="save">19%</td><td><button onclick="chooseProduct('q33')">Order</button></td></tr><tr><td>Apple</td><td>Meena Devi</td><td>81 kg</td><td><b>Rs.123</b></td><td class="was">Rs.150</td><td class="save">18%</td><td><button onclick="chooseProduct('p33')">Order</button></td></tr><tr><td>Mushroom</td><td>Meena Devi</td><td>173 kg</td><td><b>Rs.129</b></td><td class="was">Rs.150</td><td class="save">14%</td><td><button onclick="chooseProduct('p29')">Order</button></td></tr><tr><td>Lychee</td><td>Ravi Kumar</td><td>212 kg</td><td><b>Rs.148</b></td><td class="was">Rs.200</td><td class="save">26%</td><td><button onclick="chooseProduct('p56')">Order</button></td></tr><tr><td>Strawberry</td><td>Ravi Kumar</td><td>64 kg</td><td><b>Rs.156</b></td><td class="was">Rs.200</td><td class="save">22%</td><td><button onclick="chooseProduct('p52')">Order</button></td></tr><tr><td>Fig</td><td>Ravi Kumar</td><td>181 kg</td><td><b>Rs.194</b></td><td class="was">Rs.250</td><td class="save">22%</td><td><button onclick="chooseProduct('q57')">Order</button></td></tr><tr><td>Fig</td><td>Meena Devi</td><td>249 kg</td><td><b>Rs.195</b></td><td class="was">Rs.250</td><td class="save">22%</td><td><button onclick="chooseProduct('p57')">Order</button></td></tr><tr><td>Kiwi</td><td>Meena Devi</td><td>182 kg</td><td><b>Rs.214</b></td><td class="was">Rs.250</td><td class="save">14%</td><td><button onclick="chooseProduct('q54')">Order</button></td></tr><tr><td>Kiwi</td><td>Ravi Kumar</td><td>138 kg</td><td><b>Rs.215</b></td><td class="was">Rs.250</td><td class="save">14%</td><td><button onclick="chooseProduct('p54')">Order</button></td></tr><tr><td>Dates</td><td>Ravi Kumar</td><td>286 kg</td><td><b>Rs.246</b></td><td class="was">Rs.300</td><td class="save">18%</td><td><button onclick="chooseProduct('p58')">Order</button></td></tr><tr><td>Cherry</td><td>Meena Devi</td><td>101 kg</td><td><b>Rs.328</b></td><td class="was">Rs.400</td><td class="save">18%</td><td><button onclick="chooseProduct('p53')">Order</button></td></tr></tbody>
+</table>
+</div>
+</section>
+
+<!-- MODULE 4 -->
+<section id="order" style="display: none;">
+<h2>4. Order &amp; Payment</h2>
+
+<select id="orderProduct"><option value="p0">Tomato - Ravi Kumar - Rs.21/kg (60 kg)</option><option value="q0">Tomato - Meena Devi - Rs.20/kg (40 kg)</option><option value="p1">Potato - Meena Devi - Rs.21/kg (97 kg)</option><option value="p2">Onion - Ravi Kumar - Rs.27/kg (134 kg)</option><option value="p3">Carrot - Meena Devi - Rs.33/kg (171 kg)</option><option value="q3">Carrot - Ravi Kumar - Rs.32/kg (199 kg)</option><option value="p4">Brinjal - Ravi Kumar - Rs.28/kg (208 kg)</option><option value="p5">Cabbage - Meena Devi - Rs.18/kg (245 kg)</option><option value="p6">Cauliflower - Ravi Kumar - Rs.26/kg (282 kg)</option><option value="q6">Cauliflower - Meena Devi - Rs.25/kg (198 kg)</option><option value="p7">Broccoli - Meena Devi - Rs.62/kg (79 kg)</option><option value="p8">Ladies finger - Ravi Kumar - Rs.37/kg (116 kg)</option><option value="p9">Green chilli - Meena Devi - Rs.52/kg (153 kg)</option><option value="q9">Green chilli - Ravi Kumar - Rs.51/kg (197 kg)</option><option value="p10">Capsicum - Ravi Kumar - Rs.49/kg (190 kg)</option><option value="p11">Cucumber - Meena Devi - Rs.19/kg (227 kg)</option><option value="p12">Pumpkin - Ravi Kumar - Rs.16/kg (264 kg)</option><option value="q12">Pumpkin - Meena Devi - Rs.15/kg (196 kg)</option><option value="p13">Bottle gourd - Meena Devi - Rs.18/kg (61 kg)</option><option value="p14">Ridge gourd - Ravi Kumar - Rs.34/kg (98 kg)</option><option value="p15">Bitter gourd - Meena Devi - Rs.31/kg (135 kg)</option><option value="q15">Bitter gourd - Ravi Kumar - Rs.30/kg (195 kg)</option><option value="p16">Snake gourd - Ravi Kumar - Rs.26/kg (172 kg)</option><option value="p17">Beans - Meena Devi - Rs.43/kg (209 kg)</option><option value="p18">Peas - Ravi Kumar - Rs.57/kg (246 kg)</option><option value="q18">Peas - Meena Devi - Rs.56/kg (194 kg)</option><option value="p19">Beetroot - Meena Devi - Rs.30/kg (283 kg)</option><option value="p20">Radish - Ravi Kumar - Rs.21/kg (80 kg)</option><option value="p21">Spinach - Meena Devi - Rs.22/kg (117 kg)</option><option value="q21">Spinach - Ravi Kumar - Rs.21/kg (193 kg)</option><option value="p22">Coriander leaves - Ravi Kumar - Rs.31/kg (154 kg)</option><option value="p23">Curry leaves - Meena Devi - Rs.49/kg (191 kg)</option><option value="p24">Garlic - Ravi Kumar - Rs.103/kg (228 kg)</option><option value="q24">Garlic - Meena Devi - Rs.102/kg (192 kg)</option><option value="p25">Ginger - Meena Devi - Rs.63/kg (265 kg)</option><option value="p26">Sweet potato - Ravi Kumar - Rs.30/kg (62 kg)</option><option value="p27">Drumstick - Meena Devi - Rs.47/kg (99 kg)</option><option value="q27">Drumstick - Ravi Kumar - Rs.46/kg (191 kg)</option><option value="p28">Corn - Ravi Kumar - Rs.21/kg (136 kg)</option><option value="p29">Mushroom - Meena Devi - Rs.129/kg (173 kg)</option><option value="p30">Raw banana - Ravi Kumar - Rs.21/kg (210 kg)</option><option value="q30">Raw banana - Meena Devi - Rs.20/kg (190 kg)</option><option value="p31">Tapioca - Meena Devi - Rs.21/kg (247 kg)</option><option value="p32">Banana - Ravi Kumar - Rs.35/kg (284 kg)</option><option value="p33">Apple - Meena Devi - Rs.123/kg (81 kg)</option><option value="q33">Apple - Ravi Kumar - Rs.122/kg (189 kg)</option><option value="p34">Mango - Ravi Kumar - Rs.77/kg (118 kg)</option><option value="p35">Orange - Meena Devi - Rs.49/kg (155 kg)</option><option value="p36">Sweet lime - Ravi Kumar - Rs.44/kg (192 kg)</option><option value="q36">Sweet lime - Meena Devi - Rs.43/kg (188 kg)</option><option value="p37">Lemon - Meena Devi - Rs.62/kg (229 kg)</option><option value="p38">Grapes - Ravi Kumar - Rs.66/kg (266 kg)</option><option value="p39">Watermelon - Meena Devi - Rs.17/kg (63 kg)</option><option value="q39">Watermelon - Ravi Kumar - Rs.16/kg (187 kg)</option><option value="p40">Muskmelon - Ravi Kumar - Rs.28/kg (100 kg)</option><option value="p41">Pineapple - Meena Devi - Rs.37/kg (137 kg)</option><option value="p42">Papaya - Ravi Kumar - Rs.27/kg (174 kg)</option><option value="q42">Papaya - Meena Devi - Rs.26/kg (186 kg)</option><option value="p43">Guava - Meena Devi - Rs.49/kg (211 kg)</option><option value="p44">Pomegranate - Ravi Kumar - Rs.112/kg (248 kg)</option><option value="p45">Sapota - Meena Devi - Rs.42/kg (285 kg)</option><option value="q45">Sapota - Ravi Kumar - Rs.41/kg (185 kg)</option><option value="p46">Jackfruit - Ravi Kumar - Rs.30/kg (82 kg)</option><option value="p47">Custard apple - Meena Devi - Rs.78/kg (119 kg)</option><option value="p48">Dragon fruit - Ravi Kumar - Rs.98/kg (156 kg)</option><option value="q48">Dragon fruit - Meena Devi - Rs.97/kg (184 kg)</option><option value="p49">Pear - Meena Devi - Rs.112/kg (193 kg)</option><option value="p50">Peach - Ravi Kumar - Rs.84/kg (230 kg)</option><option value="p51">Plum - Meena Devi - Rs.111/kg (267 kg)</option><option value="q51">Plum - Ravi Kumar - Rs.110/kg (183 kg)</option><option value="p52">Strawberry - Ravi Kumar - Rs.156/kg (64 kg)</option><option value="p53">Cherry - Meena Devi - Rs.328/kg (101 kg)</option><option value="p54">Kiwi - Ravi Kumar - Rs.215/kg (138 kg)</option><option value="q54">Kiwi - Meena Devi - Rs.214/kg (182 kg)</option><option value="p55">Coconut - Meena Devi - Rs.25/kg (175 kg)</option><option value="p56">Lychee - Ravi Kumar - Rs.148/kg (212 kg)</option><option value="p57">Fig - Meena Devi - Rs.195/kg (249 kg)</option><option value="q57">Fig - Ravi Kumar - Rs.194/kg (181 kg)</option><option value="p58">Dates - Ravi Kumar - Rs.246/kg (286 kg)</option><option value="p59">Rice - Meena Devi - Rs.43/kg (83 kg)</option></select><br>
+<input id="orderQty" type="number" min="1" placeholder="Quantity in Kg"><br>
+<input id="buyerName" placeholder="Your Name"><br>
+<input id="buyerPhone" placeholder="Your Phone (10 digits)" inputmode="numeric" maxlength="10"><br>
+<input id="buyerWa" placeholder="Mobile / WhatsApp Number for OTP and Bill (10 digits)" inputmode="numeric" maxlength="10" style="width:330px"><br>
+<input id="address" placeholder="Delivery Address" style="width:330px"><br>
+
+<select id="payment">
+<option>Cash on Delivery</option>
+<option>UPI</option>
+<option>Card</option>
+</select><br>
+<input id="payRef" placeholder="Payment Reference (for UPI / Card)"><br>
+
+<button onclick="placeOrder()">Place Order</button>
+
+<div id="orderMsg"></div>
+</section>
+
+<!-- MODULE 5 -->
+<section id="track" style="display: block;">
+<h2>5. Delivery Tracking</h2>
+
+<h3>Buyer: track your order</h3>
+<input id="orderId" placeholder="Order ID (example FDM1001)"><br>
+<input id="trackPhone" placeholder="Phone used for the order" inputmode="numeric" maxlength="10"><br>
+<button onclick="track()">Track Order</button>
+<div id="status"></div>
+
+<hr>
+
+<h3>Farmer: update delivery status</h3>
+<input id="updId" placeholder="Order ID"><br>
+<select id="updStatus">
+<option value="1">Packed</option>
+<option value="2">Out for Delivery</option>
+<option value="3">Delivered</option>
+</select><br>
+<button onclick="updateStatus()">Update Status</button>
+<p id="updMsg"></p>
+</section>
+
+<footer>
+© 2026 Farmer Buyer Marketplace · Team Quantum Minds, SKCET<br>
+Reduce middlemen, increase farmer income.
+</footer>
+
+<script>
+
+// SETTINGS (change these if needed)
+const COUNTRY_CODE = "91";   // added before 10-digit phone numbers for WhatsApp
+const MONEY = "Rs.";         // currency text
+const SEND_BY = "SMS";       // how the server sends: "SMS" or "WhatsApp" (must match CHANNEL in your Worker)
+const API_URL = "";          // paste your Cloudflare Worker address here to send the OTP and bill automatically (see AUTOMATIC-WHATSAPP.md)
+
+// LIST OF CROPS (name, category, normal market price per kg)
+const CROPS = [
+    ["Tomato","Vegetables",30],["Potato","Vegetables",28],["Onion","Vegetables",35],["Carrot","Vegetables",40],
+    ["Brinjal","Vegetables",32],["Cabbage","Vegetables",25],["Cauliflower","Vegetables",35],["Broccoli","Vegetables",80],
+    ["Ladies finger","Vegetables",45],["Green chilli","Vegetables",60],["Capsicum","Vegetables",70],["Cucumber","Vegetables",25],
+    ["Pumpkin","Vegetables",20],["Bottle gourd","Vegetables",22],["Ridge gourd","Vegetables",40],["Bitter gourd","Vegetables",45],
+    ["Snake gourd","Vegetables",35],["Beans","Vegetables",55],["Peas","Vegetables",70],["Beetroot","Vegetables",35],
+    ["Radish","Vegetables",30],["Spinach","Vegetables",30],["Coriander leaves","Vegetables",40],["Curry leaves","Vegetables",60],
+    ["Garlic","Vegetables",120],["Ginger","Vegetables",90],["Sweet potato","Vegetables",40],["Drumstick","Vegetables",60],
+    ["Corn","Vegetables",25],["Mushroom","Vegetables",150],["Raw banana","Vegetables",30],["Tapioca","Vegetables",28],
+    ["Banana","Fruits",45],["Apple","Fruits",150],["Mango","Fruits",90],["Orange","Fruits",70],["Sweet lime","Fruits",60],
+    ["Lemon","Fruits",80],["Grapes","Fruits",80],["Watermelon","Fruits",20],["Muskmelon","Fruits",40],["Pineapple","Fruits",50],
+    ["Papaya","Fruits",35],["Guava","Fruits",60],["Pomegranate","Fruits",130],["Sapota","Fruits",60],["Jackfruit","Fruits",40],
+    ["Custard apple","Fruits",100],["Dragon fruit","Fruits",120],["Pear","Fruits",130],["Peach","Fruits",120],["Plum","Fruits",150],
+    ["Strawberry","Fruits",200],["Cherry","Fruits",400],["Kiwi","Fruits",250],["Coconut","Fruits",35],["Lychee","Fruits",200],
+    ["Fig","Fruits",250],["Dates","Fruits",300],
+    ["Rice","Grains",50]
+];
+
+const STATUS = ["Order Placed", "Packed", "Out for Delivery", "Delivered"];
+
+// SAVE AND LOAD (data stays in this browser)
+function load(key, fallback) {
+    try {
+        let v = localStorage.getItem(key);
+        return v ? JSON.parse(v) : fallback;
+    } catch (e) { return fallback; }
+}
+function saveAll() {
+    try {
+        localStorage.setItem("fm2_products", JSON.stringify(products));
+        localStorage.setItem("fm2_orders", JSON.stringify(orders));
+        localStorage.setItem("fm2_orderNumber", String(orderNumber));
+        localStorage.setItem("fm2_lastFarmer", lastFarmer);
+        localStorage.setItem("fm2_lastBuyer", JSON.stringify(lastBuyer));
+    } catch (e) {
+        alert("Browser storage is full. Remove some products.");
+    }
+}
+
+// SAMPLE PRODUCTS (every fruit, vegetable and grain, shown the first time)
+function sampleProducts() {
+    let list = [];
+    let farmers = ["Ravi Kumar", "Meena Devi"];
+    for (let i = 0; i < CROPS.length; i++) {
+        let c = CROPS[i];
+        let rate = 0.7 + (i % 5) * 0.04;
+        list.push({id: "p" + i, crop: c[0], farmer: farmers[i % 2], qty: 60 + (i * 37) % 240,
+                   price: Math.round(c[2] * rate), mid: c[2]});
+        if (i % 3 == 0) {
+            list.push({id: "q" + i, crop: c[0], farmer: farmers[(i + 1) % 2], qty: 40 + (i * 53) % 160,
+                       price: Math.max(1, Math.round(c[2] * rate) - 1), mid: c[2]});
+        }
+    }
+    return list;
+}
+
+let products = load("fm2_products", null) || sampleProducts();
+let orders = load("fm2_orders", []);
+let orderNumber = Number(localStorage.getItem("fm2_orderNumber") || 1000);
+let lastFarmer = localStorage.getItem("fm2_lastFarmer") || "";
+let lastBuyer = load("fm2_lastBuyer", {name: "", phone: "", address: ""});
+
+// SMALL HELPERS
+function esc(t) {
+    return String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function val(id) { return document.getElementById(id).value.trim(); }
+function fullPhone(p) { return COUNTRY_CODE + String(p).replace(/\D/g, "").slice(-10); }
+function validPhone(p) { return /^[0-9]{10}$/.test(p); }
+function category(crop) {
+    let c = CROPS.find(x => x[0].toLowerCase() == crop.toLowerCase());
+    return c ? c[1] : "Other";
+}
+function savePercent(p) { return Math.round((p.mid - p.price) / p.mid * 100); }
+
+// NAVIGATION
+function show(id) {
+    let sections = document.querySelectorAll("section");
+
+    for(let i = 0; i < sections.length; i++) {
+        sections[i].style.display = "none";
+    }
+
+    document.getElementById(id).style.display = "block";
+
+    if (id == "product") displayProducts();
+    if (id == "market") renderMarket();
+    if (id == "order") fillOrderForm();
+    window.scrollTo(0, 0);
+}
+
+// MODULE 1
+function register() {
+    let name = val("name");
+    let phone = val("phone");
+    let role = val("role");
+
+    if(name == "" || !validPhone(phone)) {
+        alert("Enter your name and a 10-digit phone number");
+        return;
+    }
+
+    if (role == "Farmer") lastFarmer = name;
+    else lastBuyer = {name: name, phone: phone, address: lastBuyer.address};
+    saveAll();
+
+    document.getElementById("msg").innerHTML =
+    "Welcome " + esc(name) + "! Registration Successful as " + role +
+    ". Next: " + (role == "Farmer" ? "go to Product Listing." : "go to Marketplace.");
+}
+
+// MODULE 2
+function addProduct() {
+    let farmer = val("farmerName");
+    let crop = val("crop") == "__other" ? val("cropOther") : val("crop");
+    let qty = Number(val("qty"));
+    let price = Number(val("price"));
+    let mid = Number(val("mid"));
+
+    if(farmer == "" || crop == "" || !qty || !price || !mid) {
+        alert("Please fill all details");
+        return;
+    }
+    if(mid <= price) {
+        alert("Middlemen price must be higher than the farmer price");
+        return;
+    }
+
+    let known = CROPS.find(x => x[0].toLowerCase() == crop.toLowerCase());
+    if (known) crop = known[0];
+
+    products.push({id: "p" + Date.now(), crop: crop, farmer: farmer, qty: qty, price: price, mid: mid});
+    lastFarmer = farmer;
+    saveAll();
+    displayProducts();
+
+    document.getElementById("qty").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("mid").value = "";
+    alert("Product Added Successfully");
+}
+
+function removeProduct(id) {
+    products = products.filter(p => p.id != id);
+    saveAll();
+    displayProducts();
+}
+
+function displayProducts() {
+    document.getElementById("farmerName").value = document.getElementById("farmerName").value || lastFarmer;
+
+    let data = "";
+    for(let i = 0; i < products.length; i++) {
+        let p = products[i];
+        data += "<tr><td>" + esc(p.crop) +
+        "</td><td>" + esc(p.farmer) +
+        "</td><td>" + p.qty + " kg" +
+        "</td><td>" + MONEY + p.price +
+        "</td><td class='was'>" + MONEY + p.mid +
+        "</td><td><button class='red' onclick=\"removeProduct('" + p.id + "')\">Remove</button></td></tr>";
+    }
+    document.getElementById("products").innerHTML = data || "<tr><td colspan='6'>No products yet</td></tr>";
+
+    document.getElementById("count").innerHTML = products.length + " products listed";
+    fillCropSelect();
+}
+
+// CROP DROPDOWN (all vegetables, fruits and grains)
+function fillCropSelect() {
+    let box = document.getElementById("crop");
+    if (box.options.length > 0) return;
+    let html = "<option value=''>Select a crop</option>";
+    let groups = ["Vegetables", "Fruits", "Grains"];
+    for (let g = 0; g < groups.length; g++) {
+        html += "<optgroup label='" + groups[g] + "'>";
+        for (let i = 0; i < CROPS.length; i++) {
+            if (CROPS[i][1] == groups[g]) html += "<option>" + CROPS[i][0] + "</option>";
+        }
+        html += "</optgroup>";
+    }
+    html += "<option value='__other'>Other (type the name)</option>";
+    box.innerHTML = html;
+}
+
+function pickCrop() {
+    let name = val("crop");
+    document.getElementById("cropOther").style.display = name == "__other" ? "inline-block" : "none";
+    let c = CROPS.find(x => x[0] == name);
+    if (c) {
+        document.getElementById("price").value = Math.round(c[2] * 0.78);
+        document.getElementById("mid").value = c[2];
+        if (!val("qty")) document.getElementById("qty").value = 100;
+    }
+}
+
+// ADD EVERY FRUIT, VEGETABLE AND GRAIN FOR ONE FARMER
+function addAllCrops() {
+    let farmer = val("farmerName");
+    if (farmer == "") {
+        alert("Enter the farmer name first");
+        return;
+    }
+    let added = 0;
+    for (let i = 0; i < CROPS.length; i++) {
+        let c = CROPS[i];
+        let already = products.some(p => p.farmer.toLowerCase() == farmer.toLowerCase() && p.crop == c[0]);
+        if (!already) {
+            products.push({id: "p" + Date.now() + "_" + i, crop: c[0], farmer: farmer, qty: 100,
+                           price: Math.round(c[2] * (0.7 + (i % 5) * 0.04)), mid: c[2]});
+            added++;
+        }
+    }
+    lastFarmer = farmer;
+    saveAll();
+    displayProducts();
+    alert(added + " products added for " + farmer + ". You can remove any you do not grow.");
+}
+
+// MODULE 3
+function renderMarket() {
+    let q = val("search").toLowerCase();
+    let cat = val("category");
+    let data = "";
+
+    let list = products.filter(p => p.qty > 0 &&
+        (cat == "" || category(p.crop) == cat) &&
+        (q == "" || (p.crop + " " + p.farmer).toLowerCase().includes(q)));
+
+    list.sort((a, b) => a.price - b.price);
+
+    for(let i = 0; i < list.length; i++) {
+        let p = list[i];
+        data += "<tr><td>" + esc(p.crop) +
+        "</td><td>" + esc(p.farmer) +
+        "</td><td>" + p.qty + " kg" +
+        "</td><td><b>" + MONEY + p.price + "</b>" +
+        "</td><td class='was'>" + MONEY + p.mid +
+        "</td><td class='save'>" + savePercent(p) + "%" +
+        "</td><td><button onclick=\"chooseProduct('" + p.id + "')\">Order</button></td></tr>";
+    }
+
+    document.getElementById("marketProducts").innerHTML = data || "<tr><td colspan='7'>No products found</td></tr>";
+}
+
+function chooseProduct(id) {
+    show("order");
+    document.getElementById("orderProduct").value = id;
+}
+
+// MODULE 4
+function fillOrderForm() {
+    let box = document.getElementById("orderProduct");
+    let keep = box.value;
+    let options = "";
+    for (let i = 0; i < products.length; i++) {
+        let p = products[i];
+        if (p.qty > 0) {
+            options += "<option value='" + p.id + "'>" + esc(p.crop) + " - " + esc(p.farmer) + " - " + MONEY + p.price + "/kg (" + p.qty + " kg)</option>";
+        }
+    }
+    box.innerHTML = options || "<option value=''>No products available</option>";
+    if (keep) box.value = keep;
+
+    if (!val("buyerName")) document.getElementById("buyerName").value = lastBuyer.name || "";
+    if (!val("buyerPhone")) document.getElementById("buyerPhone").value = lastBuyer.phone || "";
+    if (!val("buyerWa")) document.getElementById("buyerWa").value = lastBuyer.phone || "";
+    if (!val("address")) document.getElementById("address").value = lastBuyer.address || "";
+}
+
+function placeOrder() {
+    let p = products.find(x => x.id == val("orderProduct"));
+    let qty = Number(val("orderQty"));
+    let buyer = val("buyerName");
+    let phone = val("buyerPhone");
+    let wa = val("buyerWa");
+    let address = val("address");
+    let payment = val("payment");
+    let ref = val("payRef");
+
+    if(!p || !qty || buyer == "" || address == "") {
+        alert("Choose a product and enter quantity, name and address");
+        return;
+    }
+    if(!validPhone(phone) || !validPhone(wa)) {
+        alert("Phone and WhatsApp numbers must have 10 digits");
+        return;
+    }
+    if(qty < 1 || qty > p.qty) {
+        alert("Only " + p.qty + " kg available");
+        return;
+    }
+    if(payment != "Cash on Delivery" && ref == "") {
+        alert("Enter the payment reference");
+        return;
+    }
+
+    let id = "FDM" + (++orderNumber);
+    let otp = API_URL ? "" : String(Math.floor(100000 + Math.random() * 900000));
+
+    orders.push({
+        id: id, productId: p.id, crop: p.crop, farmer: p.farmer, qty: qty,
+        price: p.price, mid: p.mid, buyer: buyer, phone: phone, wa: wa, address: address,
+        payment: payment, ref: ref, status: 0, times: [], confirmed: false,
+        otp: otp, otpTime: Date.now(), tries: 0, placedAt: new Date().toLocaleString()
+    });
+
+    lastBuyer = {name: buyer, phone: phone, address: address};
+    saveAll();
+    showOtpBox(id);
+    if (API_URL) sendOtpAuto(id);
+}
+
+// AUTOMATIC SENDING (works when API_URL is filled in)
+async function api(path, body) {
+    let r = await fetch(API_URL.replace(/\/$/, "") + path, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(body)
+    });
+    let d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "Server error");
+    return d;
+}
+
+function setOtpStatus(text) {
+    let box = document.getElementById("otpStatus");
+    if (box) box.innerHTML = text;
+}
+
+async function sendOtpAuto(id) {
+    let o = orders.find(x => x.id == id);
+    setOtpStatus("Sending the OTP by " + SEND_BY + "...");
+    try {
+        let d = await api("/send-otp", {orderId: o.id, phone: fullPhone(o.wa)});
+        o.otpToken = d.token;
+        o.otpTime = Date.now();
+        o.tries = 0;
+        saveAll();
+        setOtpStatus("OTP sent by " + SEND_BY + " to " + esc(o.wa) + ". Type it below.");
+    } catch (e) {
+        setOtpStatus("Could not send the OTP (" + esc(e.message) + "). Press New OTP to try again.");
+    }
+}
+
+// OTP CONFIRMATION (demo: the OTP is sent to your own WhatsApp by pressing send)
+function showOtpBox(id) {
+    let o = orders.find(x => x.id == id);
+    let msg = "Farmer Buyer Marketplace\nYour OTP to confirm order " + o.id + " is *" + o.otp + "*.\nValid for 10 minutes. Do not share it.";
+    let link = "https://wa.me/" + fullPhone(o.wa) + "?text=" + encodeURIComponent(msg);
+
+    document.getElementById("orderMsg").innerHTML =
+    "<div class='box'><b>Order ID: " + o.id + "</b> (waiting for OTP)<br>" +
+    esc(o.crop) + ", " + o.qty + " kg, Total " + MONEY + (o.qty * o.price) + "<br><br>" +
+    (API_URL ?
+        "<span id='otpStatus'></span><br><br>" :
+        "1. Press <b>Send OTP to my WhatsApp</b> and press send in WhatsApp.<br>" +
+        "2. Type the 6-digit OTP below.<br><br>" +
+        "<a href='" + link + "' target='_blank'><button type='button'>Send OTP to my WhatsApp</button></a><br>") +
+    "<input id='otpInput' placeholder='Enter OTP' maxlength='6' inputmode='numeric'>" +
+    "<button onclick=\"confirmOrder('" + o.id + "')\">Confirm Order</button>" +
+    "<button class='grey' onclick=\"newOtp('" + o.id + "')\">New OTP</button>" +
+    "<button class='red' onclick=\"cancelOrder('" + o.id + "')\">Cancel</button></div>";
+}
+
+function newOtp(id) {
+    let o = orders.find(x => x.id == id);
+    if (API_URL) {
+        showOtpBox(id);
+        sendOtpAuto(id);
+        return;
+    }
+    o.otp = String(Math.floor(100000 + Math.random() * 900000));
+    o.otpTime = Date.now();
+    o.tries = 0;
+    saveAll();
+    showOtpBox(id);
+}
+
+function cancelOrder(id) {
+    orders = orders.filter(o => !(o.id == id && !o.confirmed));
+    saveAll();
+    document.getElementById("orderMsg").innerHTML = "<p>Order cancelled.</p>";
+}
+
+async function confirmOrder(id) {
+    let o = orders.find(x => x.id == id);
+    let typed = val("otpInput");
+
+    if (o.tries >= 5) { alert("Too many wrong tries. Press New OTP."); return; }
+    if (Date.now() - o.otpTime > 10 * 60 * 1000) { alert("OTP expired. Press New OTP."); return; }
+    let proof = "";
+    if (API_URL) {
+        try {
+            proof = (await api("/verify-otp", {orderId: id, phone: fullPhone(o.wa), otp: typed, token: o.otpToken})).proof;
+        } catch (e) {
+            o.tries++;
+            saveAll();
+            alert(e.message + ". " + (5 - o.tries) + " tries left.");
+            return;
+        }
+    } else if (typed != o.otp) {
+        o.tries++;
+        saveAll();
+        alert("Wrong OTP. " + (5 - o.tries) + " tries left.");
+        return;
+    }
+
+    let p = products.find(x => x.id == o.productId);
+    if (!p || p.qty < o.qty) {
+        orders = orders.filter(x => x.id != id);
+        saveAll();
+        alert("Sorry, that quantity is no longer available. Please order again.");
+        return;
+    }
+
+    p.qty -= o.qty;
+    o.confirmed = true;
+    o.otp = "";
+    o.times[0] = new Date().toLocaleString();
+    saveAll();
+
+    o.otpToken = "";
+    saveAll();
+    showBill(o);
+
+    if (API_URL) {
+        try {
+            await api("/send-bill", {orderId: id, phone: fullPhone(o.wa), text: billText(o), proof: proof});
+            setBillNote("Bill sent by " + SEND_BY + " automatically.");
+        } catch (e) {
+            setBillNote("Order confirmed, but the bill could not be sent automatically (" + esc(e.message) + "). Press Send Bill by SMS.");
+        }
+        return;
+    }
+    try { window.open(billLink(o), "_blank"); } catch (e) {}
+}
+
+function setBillNote(text) {
+    let box = document.getElementById("billNote");
+    if (box) box.innerHTML = text;
+}
+
+// BILL
+function saved(o) { return (o.mid - o.price) * o.qty; }
+
+function billText(o) {
+    return "*Farmer Buyer Marketplace: BILL*\n" +
+    "Order ID: " + o.id + "\nDate: " + o.placedAt + "\n\n" +
+    "Customer: " + o.buyer + " (" + o.phone + ")\nFarmer: " + o.farmer + "\n\n" +
+    "Item: " + o.crop + "\nQuantity: " + o.qty + " kg\nRate: " + MONEY + o.price + "/kg\n" +
+    "*Total: " + MONEY + (o.qty * o.price) + "*\n" +
+    "You saved " + MONEY + saved(o) + " compared with middlemen prices\n\n" +
+    "Payment: " + o.payment + (o.ref ? " (Ref " + o.ref + ")" : "") + "\n" +
+    "Deliver to: " + o.address + "\n\n" +
+    "Track your order with Order ID " + o.id + " on our website.\n\n" +
+    "Thank you for ordering! 😊\n_Reduce middlemen, increase farmer income._";
+}
+
+// short plain-text bill for SMS (no bold marks or emoji)
+function smsText(o) {
+    return "Farmer Buyer Marketplace BILL\n" +
+    "Order ID: " + o.id + "\n" +
+    o.crop + " " + o.qty + "kg x " + MONEY + o.price + " = " + MONEY + (o.qty * o.price) + "\n" +
+    "You saved " + MONEY + saved(o) + " vs middlemen\n" +
+    "Payment: " + o.payment + "\n" +
+    "Deliver to: " + o.address + "\n" +
+    "Thank you for ordering! Reduce middlemen, increase farmer income.";
+}
+
+function smsLink(o, number) {
+    return "sms:+" + fullPhone(number || o.wa) + "?&body=" + encodeURIComponent(smsText(o));
+}
+
+function billLink(o, number) {
+    return "https://wa.me/" + fullPhone(number || o.wa) + "?text=" + encodeURIComponent(billText(o));
+}
+
+function showBill(o) {
+    document.getElementById("orderMsg").innerHTML =
+    "<div class='box'>" +
+    "<h3 style='text-align:center;margin-top:0'>🌾 Farmer Buyer Marketplace</h3>" +
+    "<b>Order ID: " + o.id + "</b><br>Date: " + esc(o.placedAt) + "<br><br>" +
+    "Customer: " + esc(o.buyer) + " (" + esc(o.phone) + ")<br>" +
+    "Farmer: " + esc(o.farmer) + "<br>" +
+    "Deliver to: " + esc(o.address) + "<br><br>" +
+    "<table><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>" +
+    "<tr><td>" + esc(o.crop) + "</td><td>" + o.qty + " kg</td><td>" + MONEY + o.price + "</td><td>" + MONEY + (o.qty * o.price) + "</td></tr></table><br>" +
+    "Payment: " + esc(o.payment) + (o.ref ? " (Ref " + esc(o.ref) + ")" : "") + "<br>" +
+    "<span class='save'>You saved " + MONEY + saved(o) + " compared with middlemen prices.</span>" +
+    "<p class='thanks'>Thank you for ordering! 😊</p>" +
+    "<p style='text-align:center'><i>Reduce middlemen, increase farmer income.</i></p>" +
+    "<p id='billNote' class='noprint save' style='text-align:center'>" + (API_URL ? "Sending your bill by " + SEND_BY + "..." : "") + "</p>" +
+    "<div class='noprint' style='text-align:center'>" +
+    "<a href='" + smsLink(o) + "'><button type='button'>Send Bill by SMS</button></a>" +
+    "<a href='" + billLink(o) + "' target='_blank'><button type='button'>Send Bill to my WhatsApp</button></a>" +
+    "<button class='grey' onclick='window.print()'>Print / Save as PDF</button></div></div>";
+}
+
+// MODULE 5
+function progress(o) {
+    let line = "";
+    for (let i = 0; i < STATUS.length; i++) {
+        line += (i <= o.status ? "✅ " : "⬜ ") + STATUS[i] + (i < STATUS.length - 1 ? " → " : "");
+    }
+    return line;
+}
+
+function track() {
+    let id = val("orderId").toUpperCase();
+    let phone = val("trackPhone");
+    let o = orders.find(x => x.id == id && (x.phone == phone || x.wa == phone));
+    let box = document.getElementById("status");
+
+    if(!o) {
+        box.innerHTML = "<p>Order ID Not Found. Check the Order ID and phone number.</p>";
+    }
+    else if(!o.confirmed) {
+        box.innerHTML = "<p>This order is waiting for OTP confirmation. Go to Order & Payment to confirm it.</p>";
+    }
+    else {
+        let times = "";
+        for (let i = 0; i <= o.status; i++) {
+            if (o.times[i]) times += STATUS[i] + ": " + esc(o.times[i]) + "<br>";
+        }
+        box.innerHTML =
+        "<div class='box'><b>Order Status: " + STATUS[o.status] + "</b><br><br>" +
+        progress(o) + "<br><br>" + times + "<br>" +
+        esc(o.crop) + ", " + o.qty + " kg from " + esc(o.farmer) + "<br>" +
+        "Deliver to: " + esc(o.address) + "</div>";
+    }
+}
+
+function updateStatus() {
+    let id = val("updId").toUpperCase();
+    let status = Number(val("updStatus"));
+    let o = orders.find(x => x.id == id && x.confirmed);
+
+    if(!o) {
+        document.getElementById("updMsg").innerHTML = "Confirmed order not found";
+        return;
+    }
+    if(status <= o.status) {
+        document.getElementById("updMsg").innerHTML = "This order is already at " + STATUS[o.status] + " or beyond";
+        return;
+    }
+
+    o.status = status;
+    o.times[status] = new Date().toLocaleString();
+    saveAll();
+
+    let msg = "Hello " + o.buyer + ", your order " + o.id + " (" + o.crop + ", " + o.qty + " kg) is now: " + STATUS[status] + ".";
+    document.getElementById("updMsg").innerHTML =
+    "Order " + o.id + " is now " + STATUS[status] + ". " +
+    "<a href='https://wa.me/" + fullPhone(o.wa) + "?text=" + encodeURIComponent(msg) + "' target='_blank'>Tell the buyer on WhatsApp</a>";
+}
+
+</script>
+
+
+
+</body></html>
